@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media pack - Crawley Mesh Community</title>
+  <meta name="robots" content="noindex">
+  <!-- README.md with previews and links to the files. -->
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400 700; font-display: swap; src: url("fonts/ibm-plex-sans-var.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrains-mono-var.woff2") format("woff2"); }
+    :root { color-scheme: dark; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: #18181b;
+      color: #f4f4f5;
+      font: 1.0625rem/1.65 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    /* Purple to violet bar along the top edge. */
+    body::before { content: ""; display: block; height: 0.375rem; background: linear-gradient(90deg, #8b5cf6, #b794ff); }
+    main { width: min(100% - 2rem, 50rem); margin: 0 auto; padding-block: 2.5rem 4rem; }
+
+    h1, h2, h3, .brand span, code {
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-variant-ligatures: none;
+    }
+    h1, h2, h3 { line-height: 1.25; word-spacing: -0.2em; text-wrap: balance; }
+    h1 { margin: 0 0 1rem; font-size: clamp(1.9rem, 7vw, 2.75rem); letter-spacing: -0.02em; }
+    h2 { margin: 2.5rem 0 1rem; font-size: clamp(1.35rem, 4.5vw, 1.75rem); }
+    h3 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; }
+    p, ul { margin: 0 0 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+    strong { color: #f4f4f5; }
+    code { font-size: 0.92em; color: #b794ff; background: #27272a; padding: 0.1em 0.35em; }
+    a { color: #b794ff; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    a:hover { background: #b794ff; color: #18181b; text-decoration: none; }
+    a:hover code { color: inherit; background: none; }
+    :focus-visible { outline: 3px solid #8b5cf6; outline-offset: 3px; }
+    .muted { color: #a1a1aa; }
+
+    .brand { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 2rem; font-weight: 700; line-height: 1.25; }
+    .brand img { width: 1.75em; height: 1.75em; flex: none; }
+
+    .grid { display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+    @media (min-width: 40rem) { .grid--2 { grid-template-columns: 1fr 1fr; } }
+
+    .tile { padding: 1.25rem; border: 1px solid #3f3f46; }
+    .tile--light { background: #ffffff; color: #18181b; border-color: #ffffff; }
+    .tile--light a { color: #5b21b6; }
+    .tile--light a:hover { background: #5b21b6; color: #ffffff; }
+    .tile img { display: block; width: 4rem; height: 4rem; margin-bottom: 0.75rem; }
+    .tile p { margin: 0; font-size: 0.9375rem; }
+
+    .lockup { display: block; width: 100%; height: auto; border: 1px solid #3f3f46; margin-bottom: 0.75rem; }
+
+
+    .logo-light { display: none !important; }
+
+    /* Light theme for print, like the site's print stylesheet. */
+    @media print {
+      body { background: #ffffff; color: #18181b; }
+      strong { color: #18181b; }
+      a, code { color: #5b21b6; }
+      code { background: none; padding: 0; }
+      .muted { color: #3f3f46; }
+      .tile, .lockup { border-color: #a1a1aa; }
+      .tile:not(.tile--light) { background: #18181b; color: #f4f4f5; }
+      .tile:not(.tile--light) a { color: #b794ff; }
+      .brand .logo-dark { display: none !important; }
+      .brand .logo-light { display: block !important; }
+      .grid, .tile { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><img class="logo-dark" src="logo/logo-on-dark.svg" alt=""><img class="logo-light" src="logo/logo-on-light.svg" alt=""><span>Crawley Mesh Community</span></div>
+    <h1>Media pack</h1>
+    <p>Logos, print templates, and a brand guide.</p>
+    <ul>
+      <li>Website: <a href="https://www.crawleymesh.uk">crawleymesh.uk</a></li>
+      <li>Email: contact@crawleymesh.uk</li>
+    </ul>
+
+    <h2 id="brand-guide">Brand guide</h2>
+    <p>The name, logo rules, colours, and fonts: <a href="brand.html">brand.html</a>, <a href="brand.pdf">brand.pdf</a>, or <a href="brand.md">brand.md</a>.</p>
+
+    <h2 id="logo">Logo files</h2>
+    <div class="grid grid--2">
+      <div class="tile">
+        <img src="logo/logo-on-dark.svg" alt="Logo for dark backgrounds">
+        <p><a href="logo/logo-on-dark.svg">logo-on-dark.svg</a>, for dark backgrounds</p>
+      </div>
+      <div class="tile tile--light">
+        <img src="logo/logo-on-light.svg" alt="Logo for light backgrounds">
+        <p><a href="logo/logo-on-light.svg">logo-on-light.svg</a>, for light backgrounds</p>
+      </div>
+    </div>
+    <p>For print, use the SVG and PDF files: they stay sharp at any size.</p>
+    <ul>
+      <li>Logo and name, vector: <a href="logo/logo-name-on-dark.pdf">on the background colour</a>, <a href="logo/logo-name-on-white.pdf">on white</a></li>
+      <li>Logo on the background colour, square: <a href="logo/png/logo-on-dark-128.png">128</a>, <a href="logo/png/logo-on-dark-256.png">256</a>, <a href="logo/png/logo-on-dark-512.png">512</a>, <a href="logo/png/logo-on-dark-1024.png">1024</a> px</li>
+      <li>Logo on white, square: <a href="logo/png/logo-on-white-128.png">128</a>, <a href="logo/png/logo-on-white-256.png">256</a>, <a href="logo/png/logo-on-white-512.png">512</a>, <a href="logo/png/logo-on-white-1024.png">1024</a> px</li>
+      <li>Logo and name on the background colour: <a href="logo/png/logo-name-on-dark-600.png">600</a>, <a href="logo/png/logo-name-on-dark-1200.png">1200</a>, <a href="logo/png/logo-name-on-dark-2400.png">2400</a> px wide</li>
+      <li>Logo and name on white: <a href="logo/png/logo-name-on-white-600.png">600</a>, <a href="logo/png/logo-name-on-white-1200.png">1200</a>, <a href="logo/png/logo-name-on-white-2400.png">2400</a> px wide</li>
+    </ul>
+    <div class="grid grid--2">
+      <img class="lockup" src="logo/png/logo-name-on-dark-1200.png" alt="Logo and name on the background colour" width="1200" height="300">
+      <img class="lockup" src="logo/png/logo-name-on-white-1200.png" alt="Logo and name on white" width="1200" height="300">
+    </div>
+
+    <h2 id="templates">Templates</h2>
+    <p>All PDFs are vector, so they print sharply. Print them at actual size (100%), not 'fit to page'. When printing an HTML file from Firefox or Chrome, also turn off headers and footers, and turn on background graphics.</p>
+
+    <h3 id="card">Card</h3>
+    <p>85 × 55 mm, dark or light.</p>
+    <ul>
+      <li>For a print shop: <a href="card/card-dark.pdf">card-dark.pdf</a> and <a href="card/card-light.pdf">card-light.pdf</a>, with 3 mm bleed on each side (91 × 61 mm).</li>
+      <li>At home: <a href="card/card-sheet-dark.pdf">card-sheet-dark.pdf</a> and <a href="card/card-sheet-light.pdf">card-sheet-light.pdf</a>, 8 cards on A4, each with 3 mm bleed. Cut along the marks.</li>
+      <li>To change them, edit <a href="card/card.html">card.html</a> (print shop) or <a href="card/card-sheet.html">card-sheet.html</a> (home sheet), which share <code>card/card.css</code>.</li>
+    </ul>
+
+    <h3 id="host-card">Host a repeater card</h3>
+    <p>The same card with 'Host a repeater:' and a link to the website's host page, to give to people who could host a repeater. The files have the same names, in <code>card - host a repeater/</code>.</p>
+    <ul>
+      <li>For a print shop: <a href="card%20-%20host%20a%20repeater/card-dark.pdf">card-dark.pdf</a> and <a href="card%20-%20host%20a%20repeater/card-light.pdf">card-light.pdf</a>.</li>
+      <li>At home: <a href="card%20-%20host%20a%20repeater/card-sheet-dark.pdf">card-sheet-dark.pdf</a> and <a href="card%20-%20host%20a%20repeater/card-sheet-light.pdf">card-sheet-light.pdf</a>.</li>
+      <li>To change them, edit <a href="card%20-%20host%20a%20repeater/card.html">card.html</a> or <a href="card%20-%20host%20a%20repeater/card-sheet.html">card-sheet.html</a> in that folder. They use <code>card/card.css</code> too.</li>
+    </ul>
+
+    <h3 id="letter">Letter</h3>
+    <p>A4, with the logo, name, website, and email at the top.</p>
+    <ul>
+      <li><a href="letter/letter.docx">letter.docx</a> (Word) and <a href="letter/letter.odt">letter.odt</a> (OpenDocument, for LibreOffice and others): open one, replace the sample text, then print or save as PDF. Google Docs opens both. Install IBM Plex Sans for the intended look; without it, the text falls back to a similar font.</li>
+      <li><a href="letter/letter.html">letter.html</a>: open it in a browser, click the text to edit it, then print or save as PDF. <a href="letter/letter.pdf">letter.pdf</a> shows it with sample text.</li>
+      <li><a href="letter/letterhead.png">letterhead.png</a>: the logo and name image used at the top, for other documents.</li>
+    </ul>
+    <p><code>fonts/</code> has the web versions of the fonts the templates use, with their licences.</p>
+
+    <h2 id="maintainers">For maintainers</h2>
+    <p class="muted">Everything except <code>README.md</code>, this page, <code>brand.md</code>, <code>brand.html</code>, <code>card/card.css</code>, and the cards' and letter's HTML is generated from the site by <code>./tools/render-images.sh</code>. See <code>docs/updating.md</code> in the site's repo.</p>
+  </main>
+</body>
+</html>

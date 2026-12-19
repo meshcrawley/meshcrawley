@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Social card template</title>
+  <meta name="robots" content="noindex">
+  <!--
+    Source for the 1200x630 social cards in site/assets/img/og/.
+    Open with a hash to pick the page, e.g. og-card.html#solar
+    Rendered by tools/render-images.sh. Not part of the public site.
+  -->
+  <link rel="preload" href="../site/assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../site/assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400 700; font-display: block; src: url("../site/assets/fonts/ibm-plex-sans-var.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: block; src: url("../site/assets/fonts/jetbrains-mono-var.woff2") format("woff2"); }
+    html, body { margin: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      position: relative;
+      box-sizing: border-box;
+      padding: 64px 72px;
+      display: flex;
+      flex-direction: column;
+      background-color: #18181b;
+      background-image: radial-gradient(rgb(255 255 255 / 0.07) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      color: #f4f4f5;
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      font-variant-ligatures: none;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 10px;
+      background: linear-gradient(90deg, #8b5cf6, #b794ff);
+    }
+    body::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: -160px;
+      right: -120px;
+      width: 720px;
+      height: 400px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #8b5cf6, #b794ff);
+      opacity: 0.18;
+      filter: blur(90px);
+    }
+    .brand, .text { position: relative; z-index: 1; }
+    .brand { display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 700; }
+    .brand img { width: 52px; height: 52px; }
+    /* Full-width title and subtitle, centred below the brand. */
+    .text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    /* Styled like the site's home title. */
+    h1 {
+      margin: 0 0 28px;
+      font-size: 96px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      word-spacing: -0.2em;
+      text-wrap: balance;
+      background: linear-gradient(#b794ff 20%, #8b5cf6);
+      background-size: 100% 1lh;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1.5px 2px #18181b);
+    }
+    .sub { margin: 0; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 40px; line-height: 1.35; color: #d4d4d8; text-wrap: balance; }
+  </style>
+</head>
+<body>
+  <div class="brand"><img src="../site/assets/img/logo.svg" alt=""><span>Crawley Mesh Community</span></div>
+
+  <div class="text">
+    <h1 id="title">MeshCore in Crawley</h1>
+    <p class="sub" id="sub">Off-grid text messaging. No signal, no internet, no monthly bill.</p>
+  </div>
+
+  <script>
+    const cards = {
+      "home": {
+        title: "MeshCore in Crawley",
+        sub: "Off-grid text messaging. No signal, no internet, no monthly bill."
+      },
+      "start": {
+        title: "Get on the mesh",
+        sub: "Pick a radio, flash it, pair it with your phone, say hello."
+      },
+      "apps": {
+        title: "MeshCore apps",
+        sub: "The official app, MeshCore Open, MeshCore One, and KiekR."
+      },
+      "tools": {
+        title: "Other tools",
+        sub: "Messages online, the MeshCore docs, and coverage maps."
+      },
+      "firmware": {
+        title: "MeshCore firmware",
+        sub: "The official firmware, and community versions with more features."
+      },
+      "solar": {
+        title: "Example repeater build",
+        sub: "Build your own for around £40, with off-the-shelf parts."
+      },
+      "faq": {
+        title: "Frequent questions",
+        sub: "Cost, licences, radios, coverage, and messages."
+      },
+      "sitemap": {
+        title: "Sitemap",
+        sub: "Every page on the Crawley Mesh Community site."
+      },
+      "contact": {
+        title: "Contact and community",
+        sub: "On the mesh, by email, or in our Delta Chat group."
+      },
+      "privacy": {
+        title: "Privacy",
+        sub: "No cookies, no analytics, no trackers."
+      },
+      "host": {
+        title: "Host a repeater",
+        sub: "One small box in a high spot connects whole neighbourhoods."
+      }
+    };
+    const card = cards[location.hash.slice(1)] || cards.home;
+    document.getElementById("sub").textContent = card.sub;
+    document.getElementById("title").textContent = card.title;
+  </script>
+</body>
+</html>

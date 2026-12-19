@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeshCore firmware - Crawley Mesh Community</title>
+  <meta name="description" content="MeshCore firmware for your radio: the official firmware, and community versions such as MishMesh, MeshCore Solo, Cairn, WADAMESH, and ZephCore.">
+  <link rel="canonical" href="https://www.crawleymesh.uk/firmware/">
+
+  <meta name="theme-color" content="#18181b">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=14f46d0c">
+  <script src="../assets/js/site.js?v=fec8ad55" defer></script>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Crawley Mesh Community">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="MeshCore firmware">
+  <meta property="og:description" content="The official MeshCore firmware, and community versions that add on-device menus, touchscreens, and more.">
+  <meta property="og:url" content="https://www.crawleymesh.uk/firmware/">
+  <meta property="og:image" content="https://www.crawleymesh.uk/assets/img/og/firmware.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Card reading: MeshCore firmware, Crawley Mesh Community.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../"><img class="brand__mark" src="../assets/img/logo.svg" alt="" width="32" height="32"><span class="brand__name">Crawley Mesh Community</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" hidden>
+        <svg class="nav-toggle__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><rect class="nav-toggle__bar" x="2" y="4" width="16" height="2"/><rect class="nav-toggle__bar" x="2" y="9" width="16" height="2"/><rect class="nav-toggle__bar" x="2" y="14" width="16" height="2"/></svg>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li class="site-nav__group">
+            <a class="site-nav__parent" href="../start/">Get started</a>
+            <ul class="site-nav__sub" id="nav-start">
+              <li><a href="../start/">Guide</a></li>
+              <li><a href="../faq/">FAQs</a></li>
+              <li><a href="../apps/">Apps</a></li>
+              <li><a href="../firmware/" aria-current="page">Firmware</a></li>
+              <li><a href="../tools/">Other tools</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__group site-nav__group--end">
+            <a class="site-nav__parent" href="../sitemap/">More</a>
+            <ul class="site-nav__sub" id="nav-more">
+              <li><a href="../solar/">Build a repeater</a></li>
+              <li><a href="../host/">Host a repeater</a></li>
+              <li><a href="../sitemap/">Sitemap</a></li>
+            </ul>
+          </li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <article class="prose">
+        <header class="page-hero">
+          <h1>MeshCore firmware</h1>
+          <p>Firmware is the software that runs on the radio. Start with the official firmware: it's the one our guides use. The others are community projects, so check your radio is supported and back up your contacts first.</p>
+        </header>
+
+        <section aria-labelledby="official">
+          <h2 id="official"><svg class="star" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.00L14.41 8.68L21.51 8.91L15.90 13.27L17.88 20.09L12 16.10L6.12 20.09L8.10 13.27L2.49 8.91L9.59 8.68Z"/></svg>Official MeshCore firmware</h2>
+          <p>Made by the MeshCore team, with companion and repeater versions for most supported radios. Install it from your browser with the web flasher, in Chrome or Edge on a computer.</p>
+          <ul class="link-list">
+            <li><a href="https://flasher.meshcore.io" target="_blank" rel="noopener">MeshCore flasher</a> <span>Installs the firmware from your browser</span></li>
+            <li><a href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener">GitHub</a> <span>The source code and release notes</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="mishmesh">
+          <h2 id="mishmesh">MishMesh</h2>
+          <p>Lets you use the radio without a phone. It puts messages, channels, and contacts on the radio's screen, with typing on a phone-style keypad in 18 keyboard layouts. It also adds repeater management, sharing contacts and channels as QR codes, and clock tools such as a timer and an alarm.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/burakcan/MeshCore-mishmesh" target="_blank" rel="noopener">GitHub</a> <span>The source code and install steps</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="solo">
+          <h2 id="solo">MeshCore Solo</h2>
+          <p>Lets you use the radio without a phone, with messages, contacts, and tools on its screen. It adds offline GPS navigation, with waypoints, a compass, and a trail you can save and export. A browser tool lets you change its settings and back them up.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/MarekZegare4/MeshCore-Solo" target="_blank" rel="noopener">GitHub</a> <span>The source code and install steps</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="l1-pro">
+          <h2 id="l1-pro">sosprz's L1 firmware</h2>
+          <p>Adds a fuller interface on the radio: messages with quick replies, contacts sorted by distance, private channels you can create and share, and radio settings and logs. It also has tools such as finding nearby repeaters, a countdown timer, and a game of Snake.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/sosprz/Meshcore-Wio-Tracker-L1-Pro" target="_blank" rel="noopener">GitHub</a> <span>The install steps and a list of features</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="cairn">
+          <h2 id="cairn">Cairn</h2>
+          <p>Adds its own interface on the radio, with a full touchscreen version on radios that have one: a home dashboard, chats with colour emoji, offline maps, repeater tools, and a view of activity across the radio band. It can update itself over Wi-Fi on some radios, and works with the official MeshCore app.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/cvhviz/CAIRN" target="_blank" rel="noopener">GitHub</a> <span>The supported radios and an install guide for each</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="wadamesh">
+          <h2 id="wadamesh">WADAMESH</h2>
+          <p>A touchscreen interface with chat, channels, contacts, and a map on the radio itself. It can update itself over Wi-Fi, and still works as the radio for the official MeshCore app, over Bluetooth, Wi-Fi, or USB.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/ALLFATHER-BV/wadamesh" target="_blank" rel="noopener">GitHub</a> <span>The source code and the supported radios</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="zephcore">
+          <h2 id="zephcore">ZephCore</h2>
+          <p>MeshCore rebuilt on a different foundation, the Zephyr operating system. It works on the same mesh and with the same apps, and adds extras: repeaters that space out their transmissions to suit how busy the mesh is, power saving while listening, clock sync over the mesh, and control of the radio's lights.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/liquidraver/ZephCore" target="_blank" rel="noopener">GitHub</a> <span>The supported radios, and a link to its web flasher</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="easyskymesh">
+          <h2 id="easyskymesh">EasySkyMesh PowerSaving</h2>
+          <p>Test versions of MeshCore from IoTThinks that use less power, with fixes they plan to get into the official firmware. They can also send readings from sensors added to a repeater over the mesh.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/IoTThinks/EasySkyMesh" target="_blank" rel="noopener">GitHub</a> <span>The project's page, with its guides</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="low-power">
+          <h2 id="low-power">dt267 low power</h2>
+          <p>Made for running several days off-grid on one charge, with deep power savings. Companions get a full interface on the radio, so they work without a phone. Repeaters get a web page with detailed statistics for themselves and up to 16 other repeaters, and can link meshes over Wi-Fi.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/dt267/MeshCore-Low-Power-Firmware" target="_blank" rel="noopener">GitHub</a> <span>The supported radios, battery life figures, and install steps</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="repeater-firmware">
+          <h2 id="repeater-firmware">jhuebert's repeater firmware</h2>
+          <p>For repeaters only. It adds ways to manage them remotely over the mesh: rules to filter out unwanted traffic, a cut-off that stops repeating when the battery runs low, power-saving settings, a second set of radio settings for linking with a nearby network, and settings changes sent to a whole group of repeaters at once.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/jhuebert/MeshCore" target="_blank" rel="noopener">GitHub</a> <span>What it adds, with a guide to each feature</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="keymind-cascade">
+          <h2 id="keymind-cascade">KeyMind Cascade</h2>
+          <p>Adds a long list of extras: updating companions from your phone and repeaters over the mesh from a browser, two sets of radio settings on one radio, swapping channel messages with Meshtastic, power-saving settings, room servers with personal mailboxes, and games you can play over the mesh. What you get depends on the radio.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/mikecarper/MeshCore" target="_blank" rel="noopener">GitHub</a> <span>What it adds, and a link to its firmware picker</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="bootloader">
+          <h2 id="bootloader">OTAFIX bootloader for nRF52 radios</h2>
+          <p>Not firmware as such, but worth knowing about. The bootloader is the small program that installs firmware on the radio. On radios with an nRF52 chip, the OTAFIX bootloader makes updates over Bluetooth faster, and if an update fails, the radio waits for another try instead of getting stuck. MeshCore's own FAQ recommends it.</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/oltaco/Adafruit_nRF52_Bootloader_OTAFIX" target="_blank" rel="noopener">GitHub</a> <span>The supported radios and the bootloader files</span></li>
+            <li><a href="https://blog.meshcore.io/2026/04/06/otafix-bootloader" target="_blank" rel="noopener">Installing the OTAFix bootloader</a> <span>How to install it, on the MeshCore blog</span></li>
+            <li><a href="https://docs.meshcore.io/faq/#73-q-is-there-a-way-to-lower-the-chance-of-a-failed-ota-device-firmware-update-dfu" target="_blank" rel="noopener">MeshCore FAQ</a> <span>How it lowers the chance of a failed update</span></li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <h2 class="footer__title">Crawley Mesh Community <span class="footer__since">Since 2025</span></h2>
+      <p class="footer__text">A site to help people in the area to get on the mesh and to improve coverage in and around Crawley. Maintained by local users in their spare time. Not affiliated with the MeshCore project.</p>
+      <p class="footer-links"><a href="../contact/">Contact</a> <a href="../sitemap/">Sitemap</a> <a href="../privacy/">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

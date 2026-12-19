@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frequent questions - Crawley Mesh Community</title>
+  <meta name="description" content="Short answers about MeshCore in Crawley: what it is, cost, licences, radios, settings, coverage, sending messages, and privacy.">
+  <link rel="canonical" href="https://www.crawleymesh.uk/faq/">
+
+  <meta name="theme-color" content="#18181b">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=14f46d0c">
+  <script src="../assets/js/site.js?v=fec8ad55" defer></script>
+  <script src="../assets/js/meshsim.js?v=01b64e31" defer></script>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Crawley Mesh Community">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Frequent questions">
+  <meta property="og:description" content="Cost, licences, radios, coverage, messages, and privacy: the questions people ask most.">
+  <meta property="og:url" content="https://www.crawleymesh.uk/faq/">
+  <meta property="og:image" content="https://www.crawleymesh.uk/assets/img/og/faq.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Card reading: Frequent questions, Crawley Mesh Community.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../"><img class="brand__mark" src="../assets/img/logo.svg" alt="" width="32" height="32"><span class="brand__name">Crawley Mesh Community</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" hidden>
+        <svg class="nav-toggle__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><rect class="nav-toggle__bar" x="2" y="4" width="16" height="2"/><rect class="nav-toggle__bar" x="2" y="9" width="16" height="2"/><rect class="nav-toggle__bar" x="2" y="14" width="16" height="2"/></svg>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li class="site-nav__group">
+            <a class="site-nav__parent" href="../start/">Get started</a>
+            <ul class="site-nav__sub" id="nav-start">
+              <li><a href="../start/">Guide</a></li>
+              <li><a href="../faq/" aria-current="page">FAQs</a></li>
+              <li><a href="../apps/">Apps</a></li>
+              <li><a href="../firmware/">Firmware</a></li>
+              <li><a href="../tools/">Other tools</a></li>
+            </ul>
+          </li>
+          <li class="site-nav__group site-nav__group--end">
+            <a class="site-nav__parent" href="../sitemap/">More</a>
+            <ul class="site-nav__sub" id="nav-more">
+              <li><a href="../solar/">Build a repeater</a></li>
+              <li><a href="../host/">Host a repeater</a></li>
+              <li><a href="../sitemap/">Sitemap</a></li>
+            </ul>
+          </li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <article class="prose">
+        <header class="page-hero">
+          <h1>Frequent questions</h1>
+          <p>Short answers to the questions people ask most about using MeshCore. Can't find yours? <a href="../contact/">Ask us</a>.</p>
+        </header>
+
+        <section aria-labelledby="basics">
+          <h2 id="basics">The basics</h2>
+            <details id="faq-what">
+              <summary>What is MeshCore?</summary>
+              <p>MeshCore is a system for sending messages over radio. Devices, used on their own or paired with an app on your phone, send texts from one to the other, either directly or through a network of repeaters. <a href="#faq-how">How does it work?</a> shows it in action.</p>
+            </details>
+            <details id="faq-how">
+              <summary>How does it work?</summary>
+              <p>Messages hop from repeater to repeater until they arrive. Here are three users and four repeaters (R1 to R4). The lines show which radios can hear each other.</p>
+              <figure class="meshsim" data-meshsim>
+                <ol class="meshsim__steps">
+                  <li class="meshsim__step"><strong>Flood.</strong> User 1 messages User 2 for the first time. No path is known yet, so every repeater passes it on.</li>
+                  <li class="meshsim__step"><strong>Path found.</strong> User 2's radio floods back a confirmation (ack) with the path of the first copy to arrive: R3, then R4.</li>
+                  <li class="meshsim__step"><strong>Direct.</strong> Later messages follow that path instead of flooding. Only R3 and R4 pass them on, and the ack returns the same way.</li>
+                  <li class="meshsim__step"><strong>Channel.</strong> User 3 posts in a channel. Channel messages always flood, with no ack.</li>
+                </ol>
+                <svg class="meshsim__svg" viewBox="0 0 360 260" role="img" aria-labelledby="meshsim-title meshsim-desc">
+                  <title id="meshsim-title">How messages travel across the mesh</title>
+                  <desc id="meshsim-desc">A small mesh of three users and four repeaters, R1 to R4. User 1 is in range of R1 and R3, and User 2 is in range of R2 and R4. R1 is in range of R2 and R3, and R3 is in range of R4. User 3 is in range of R3 and R4. The animation plays the four steps listed above the diagram.</desc>
+                  <defs>
+                    <symbol id="ms-icon-user" viewBox="-12 -12 24 24">
+                      <circle class="ms-user" cy="-5" r="4"/>
+                      <path class="ms-user" d="M-8 9.5a8 8 0 0 1 16 0Z"/>
+                    </symbol>
+                    <symbol id="ms-icon-rpt" viewBox="0 0 32 32">
+                      <path class="ms-wave ms-wave--inner" d="M11.8 6.3a6 6 0 0 0 0 8.4M20.2 6.3a6 6 0 0 1 0 8.4"/>
+                      <path class="ms-wave ms-wave--outer" d="M8.4 2.9a10.8 10.8 0 0 0 0 15.2M23.6 2.9a10.8 10.8 0 0 1 0 15.2"/>
+                      <path class="ms-mast" d="M14.2 28 17.8 28 16.25 12.8 15.75 12.8Z"/>
+                      <circle class="ms-mast-top" cx="16" cy="10.5" r="2.5"/>
+                    </symbol>
+                  </defs>
+                  <g class="ms-links">
+                    <line class="ms-link" data-a="u1" data-b="r1" x1="40" y1="72" x2="122" y2="40"/>
+                    <line class="ms-link" data-a="u1" data-b="r3" x1="40" y1="72" x2="112" y2="150"/>
+                    <line class="ms-link" data-a="r1" data-b="r2" x1="122" y1="40" x2="236" y2="40"/>
+                    <line class="ms-link" data-a="r1" data-b="r3" x1="122" y1="40" x2="112" y2="150"/>
+                    <line class="ms-link" data-a="r2" data-b="u2" x1="236" y1="40" x2="320" y2="80"/>
+                    <line class="ms-link" data-a="r3" data-b="r4" x1="112" y1="150" x2="248" y2="150"/>
+                    <line class="ms-link" data-a="r3" data-b="u3" x1="112" y1="150" x2="180" y2="226"/>
+                    <line class="ms-link" data-a="r4" data-b="u2" x1="248" y1="150" x2="320" y2="80"/>
+                    <line class="ms-link" data-a="r4" data-b="u3" x1="248" y1="150" x2="180" y2="226"/>
+                  </g>
+                  <g class="ms-route"></g>
+                  <g class="ms-fx"></g>
+                  <g class="ms-nodes">
+                    <g class="ms-node ms-node--user" data-id="u1" transform="translate(40 72)"><circle class="ms-node-bg" r="14"/><use href="#ms-icon-user" x="-12" y="-12" width="24" height="24"/><text class="ms-label" x="0" y="-18" text-anchor="middle">User 1</text></g>
+                    <g class="ms-node ms-node--user" data-id="u2" transform="translate(320 80)"><circle class="ms-node-bg" r="14"/><use href="#ms-icon-user" x="-12" y="-12" width="24" height="24"/><text class="ms-label" x="0" y="-18" text-anchor="middle">User 2</text></g>
+                    <g class="ms-node ms-node--user" data-id="u3" transform="translate(180 226)"><circle class="ms-node-bg" r="14"/><use href="#ms-icon-user" x="-12" y="-12" width="24" height="24"/><text class="ms-label" x="0" y="28" text-anchor="middle">User 3</text></g>
+                    <g class="ms-node ms-node--rpt" data-id="r1" transform="translate(122 40)"><circle class="ms-node-bg" r="14"/><use href="#ms-icon-rpt" x="-14" y="-14" width="28" height="28"/><text class="ms-label" x="0" y="-18" text-anchor="middle">R1</text></g>
+                    <g class="ms-node ms-node--rpt" data-id="r2" transform="translate(236 40)"><circle class="ms-node-bg" r="14"/><use href="#ms-icon-rpt" x="-14" y="-14" width="28" height="28"/><text class="ms-label" x="0" y="-18" text-anchor="middle">R2</text></g>
+                    <g class="ms-node ms-node--rpt" data-id="r3" transform="translate(112 150)"><circle class="ms-node-bg" r="14"/><use href="#ms-icon-rpt" x="-14" y="-14" width="28" height="28"/><text class="ms-label" x="-17" y="5" text-anchor="end">R3</text></g>
+                    <g class="ms-node ms-node--rpt" data-id="r4" transform="translate(248 150)"><circle class="ms-node-bg" r="14"/><use href="#ms-icon-rpt" x="-14" y="-14" width="28" height="28"/><text class="ms-label" x="17" y="5" text-anchor="start">R4</text></g>
+                  </g>
+                </svg>
+                <div class="meshsim__foot">
+                  <ul class="meshsim__legend" hidden>
+                    <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><g class="ms-pkt ms-pkt--flood"><rect class="ms-env__body" x="-7" y="-4.75" width="14" height="9.5" rx="1.25"/><path class="ms-env__flap" d="M-6.3 -4.1 0 0.9 6.3 -4.1"/></g></svg>Flood</li>
+                    <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><g class="ms-pkt ms-pkt--direct"><rect class="ms-env__body" x="-7" y="-4.75" width="14" height="9.5" rx="1.25"/><path class="ms-env__flap" d="M-6.3 -4.1 0 0.9 6.3 -4.1"/></g></svg>Direct</li>
+                    <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="ms-pkt ms-pkt--ack" d="M-4.5 0.5 -1.5 3.5 4.5 -3.5"/></svg>Confirmation (ack)</li>
+                    <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><g class="ms-pkt ms-pkt--flood ms-pkt--faint"><rect class="ms-env__body" x="-7" y="-4.75" width="14" height="9.5" rx="1.25"/><path class="ms-env__flap" d="M-6.3 -4.1 0 0.9 6.3 -4.1"/></g></svg>Heard, not passed on</li>
+                    <li><span class="ms-legend-mark" aria-hidden="true">×</span>Copy dropped</li>
+                  </ul>
+                  <p class="meshsim__hint" hidden>Select a step to replay it.</p>
+                </div>
+              </figure>
+            </details>
+            <details id="faq-internet">
+              <summary>Does it need the internet or a phone signal?</summary>
+              <p>No. Messages travel by radio, from one MeshCore radio to the next. It doesn't use mobile data, Wi-Fi, or the phone network.</p>
+            </details>
+            <details id="faq-cost">
+              <summary>Does it cost anything?</summary>
+              <p>The only cost is the hardware: the LoRa radio boards that you use as companions or repeaters. Prices start from about £20 (more on our <a href="../start/#radio">get started page</a>). The firmware, the <a href="../apps/">apps</a>, and sending messages are all free.</p>
+            </details>
+            <details id="faq-companions-repeaters">
+              <summary>Companions vs repeaters</summary>
+              <p>A <strong>companion</strong> is the radio you send messages with, on its own or paired with the app on your phone. A <strong>repeater</strong> is a radio left running in a high spot that passes messages on, so they travel further. Companions don't pass on other people's messages: only repeaters do.</p>
+            </details>
+            <details id="faq-licence">
+              <summary>Do I need a licence?</summary>
+              <p>No. In the UK, MeshCore uses the licence-exempt 868&nbsp;MHz band, the same one used by some wireless doorbells and weather stations.</p>
+            </details>
+            <details id="faq-meshtastic">
+              <summary>Is it the same as Meshtastic?</summary>
+              <p>No. They're different systems and can't talk to each other, although they run on much the same radios. You can switch a radio from one to the other by installing the other firmware. This community runs MeshCore.</p>
+            </details>
+            <details id="faq-meshcore-sites">
+              <summary>Which is the official MeshCore website?</summary>
+              <p>The open-source project is at <a href="https://meshcore.io" target="_blank" rel="noopener">meshcore.io</a>, run by the team that makes MeshCore, and the one we follow. Since the project split in April 2026, meshcore.co.uk is run separately by a former team member. <a href="https://blog.meshcore.io/2026/04/23/the-split" target="_blank" rel="noopener">The team's blog</a> explains the split.</p>
+            </details>
+        </section>
+
+        <section aria-labelledby="setup">
+          <h2 id="setup">Getting set up</h2>
+            <details id="faq-technical">
+              <summary>Do I need to be technical?</summary>
+              <p>No. If you can install an <a href="../apps/">app</a> on your phone and follow a few steps, you can do this.</p>
+              <p>Some radios come with different software installed, such as Meshtastic. To switch to MeshCore, connect the radio to a computer with a USB cable and follow 3 or 4 steps in your browser. It takes about five minutes. <a href="../start/#flash">Get started</a> explains each step, and you can <a href="../contact/">get in touch</a> if you get stuck.</p>
+            </details>
+            <details id="faq-device">
+              <summary>Which radio should I buy?</summary>
+              <p>Almost any radio the <a href="https://flasher.meshcore.io" target="_blank" rel="noopener">MeshCore flasher</a> supports will do, as long as it's the <strong>868&nbsp;MHz</strong> version. <a href="../start/#radio">Our radio list</a> has popular choices, from about £20.</p>
+            </details>
+            <details id="faq-no-phone">
+              <summary>Can I use it without a phone?</summary>
+              <p>It depends on what you buy. Some, like the LilyGo T-Deck, have a screen and a keyboard (or a touch screen) and work on their own. Others need an <a href="../apps/">app</a> on a phone, tablet, or computer, connected to the radio over Bluetooth or Wi-Fi. <a href="../start/">Our guide</a> uses the app, because it makes setting up your companion easier.</p>
+            </details>
+            <details id="faq-settings">
+              <summary>What settings do I use?</summary>
+              <p>The <strong>EU/UK (Narrow)</strong> preset: 869.618&nbsp;MHz, 62.5&nbsp;kHz bandwidth, spreading factor 8, coding rate 8. A radio on different settings can't hear the rest of us. See <a href="../start/#settings">Settings</a>.</p>
+            </details>
+            <details id="faq-pin">
+              <summary>What's the Bluetooth pairing code?</summary>
+              <p>If your radio has a screen, the code is shown on it. If not, it's <strong>123456</strong>. If it won't connect, the code may be wrong, or your phone or computer may still remember an earlier pairing. Remove the radio from its Bluetooth settings, restart the radio if needed, and try again.</p>
+            </details>
+            <details id="faq-nobody">
+              <summary>I can't see anyone. What's wrong?</summary>
+              <p>Check your radio uses exactly <a href="#faq-settings">the settings we use</a>. Then try by a window or outside, and in a few different places around town. There may be no repeater near you yet, or nobody may be active on the channels you follow at the moment. Still stuck? <a href="../contact/">Ask us</a>.</p>
+            </details>
+        </section>
+
+        <section aria-labelledby="coverage">
+          <h2 id="coverage">Coverage and range</h2>
+            <details id="faq-coverage">
+              <summary>Is there coverage where I live?</summary>
+              <p>It's growing, but still patchy in places. <a href="https://gbr.meshmapper.net/?preset=all&amp;m=std&amp;l=rep.rcov.nz&amp;cm=std&amp;lat=51.11865&amp;lon=-0.18132&amp;zoom=11.79" target="_blank" rel="noopener">MeshMapper</a> shows real-world coverage, and the <a href="https://map.meshcore.io/?lat=51.1156&amp;lon=-0.1767&amp;zoom=12.69" target="_blank" rel="noopener">official map</a> shows repeaters that share their location. If there's a gap near you, you can set up your own repeater. <a href="../contact/">Get in touch</a> and we'll point you in the right direction.</p>
+            </details>
+            <details id="faq-range">
+              <summary>How far does it reach?</summary>
+              <p>It depends on height, what's in the way, and whether you're indoors or outdoors. At street level, buildings and trees block the signal, so range may be more limited. From a rooftop or a hill, it goes much further. As radio people say: height is might.</p>
+              <p>Through repeaters, messages can travel a long way. Messages from Crawley, on channels and as direct messages, often reach Brighton, London, Bristol, Manchester, and beyond.</p>
+            </details>
+            <details id="faq-no-repeater">
+              <summary>Do I need a repeater near me?</summary>
+              <p>Not necessarily. Two companions can message each other directly, as long as they're in range. To reach the wider mesh, though, your messages need to be relayed, and only repeaters do that. A repeater doesn't have to be near you, but the signal has to be strong enough both ways. To get from one side of Crawley to the other, you'll most likely have to rely on repeaters.</p>
+            </details>
+            <details id="faq-help">
+              <summary>How can I help?</summary>
+              <p>Get on the mesh and use it, and tell your friends. If you have a high spot and the area could use better coverage, set up your own repeater: buy one ready-made, or <a href="../solar/">build one</a>. <a href="../contact/">Talk to the community</a> first, so we can agree on good spots. Every new radio and repeater helps.</p>
+            </details>
+        </section>
+
+        <section aria-labelledby="messages">
+          <h2 id="messages">Sending messages</h2>
+            <details id="faq-channel">
+              <summary>Is there a local chat on the mesh?</summary>
+              <p>Yes. Besides the Public channel, join the <code>#crawley</code> hashtag channel. <a href="../start/#hello">Here's how to join it</a>.</p>
+            </details>
+            <details id="faq-advert">
+              <summary>What's an advert? Do I need to send one?</summary>
+              <p>You only need one for direct messages. An advert sends your name and public key (the code that identifies your radio) to the mesh, so others have what they need to message you directly. Your radio only sends one when you tell it to.</p>
+              <p>Your location is only included if you've set one. It isn't sent by default.</p>
+              <p>For you to message them, they need to send an advert too, or share their public key with you. Once you're in each other's contacts, you can message each other directly.</p>
+              <p>Channels don't need adverts. Everyone following a channel sees its messages, as long as the messages reach them.</p>
+            </details>
+            <details id="faq-delivered">
+              <summary>How do I know my message arrived?</summary>
+              <p>For direct messages, the other person's radio sends back a confirmation, called an acknowledgement (an 'ack' for short), and the app shows that it got there. If no confirmation comes back, the app tries again a few times. Messages sent on channels go to everyone, so you don't get a confirmation for them.</p>
+            </details>
+            <details id="faq-failed">
+              <summary>Why didn't my message get through?</summary>
+              <p>The other person's radio may be off, or there may be no repeater in range of you or them. Direct messages also follow a path: a chain of repeaters from you to them. If one repeater on that path stops working, the path is broken. The app's last try sends the message across the whole mesh to find a new path, but that can fail too, so sometimes you'll need to send it again.</p>
+              <p>Messages can also get lost when the mesh is busy (congested), or when a link between two radios is weak. And sometimes the message does arrive, but the ack never makes it back to you.</p>
+            </details>
+            <details id="faq-photos">
+              <summary>Can I send photos or voice messages?</summary>
+              <p>No. MeshCore is for short text messages only. Keeping them short helps everyone, because all the radios share the same airtime.</p>
+              <p>Some third-party tools can send small files very slowly, but they aren't part of MeshCore. Most people put photos and files online somewhere and share a link instead.</p>
+            </details>
+            <details id="faq-privacy">
+              <summary>Is it private?</summary>
+              <p>Direct messages and private channels have basic encryption, so other people on the mesh can't easily read them. That doesn't make them fully secure. Your keys and messages are kept on your radio and in the app, so anyone who gets hold of either can read them. Many users also keep the default Bluetooth pairing code, which makes it easier for someone nearby to connect to their radios. It's fine for everyday chat, but not for anything sensitive.</p>
+              <p>The Public channel and hashtag channels like <code>#crawley</code> can be read by anyone. Your radio's name is shown when you send a message or an advert. If you set a location and choose to share it, it may be sent with your adverts, so you may not want it to be too accurate.</p>
+            </details>
+        </section>
+
+        <section aria-labelledby="everyday">
+          <h2 id="everyday">Everyday use</h2>
+            <details id="faq-battery">
+              <summary>How long does the battery last?</summary>
+              <p>It depends on the radio and the size of its battery. Not every radio has one, but on those that do, a charge can last from a few hours to a week or two. MeshCore itself uses very little power.</p>
+              <p>Radios with an nRF52 chip usually use less power than ones with an ESP32 chip. A small OLED or e-paper screen uses less than a large LCD. A screen that wakes up for every new message uses more than one that stays off, especially if you follow busy channels.</p>
+              <p>Repeaters are similar, but even the most efficient board uses more power as a repeater, because it transmits far more than a companion. Boards that transmit at higher power use more too. The same 3,000&nbsp;mAh battery can last a week on some boards and only a few hours on others. If you're going solar, plan for winter, when the days are short and the sun can stay away for days. A bigger battery or a larger panel helps, and the <a href="../solar/">solar build guide</a> has a few more tips.</p>
+              <p>The firmware matters too: some firmware versions and settings can cut a board's power use substantially. <a href="../contact/">Ask the community</a> for tips.</p>
+            </details>
+            <details id="faq-update">
+              <summary>Do I need to update it?</summary>
+              <p>From time to time. You don't have to install every release, but updates fix problems and add features, so it's worth keeping up. For a repeater, once or twice a year is a good minimum.</p>
+              <p>Companions are usually updated over USB from a computer, with the <a href="https://flasher.meshcore.io" target="_blank" rel="noopener">MeshCore flasher</a>, but some firmware can also update without a cable (over the air, or OTA). Repeaters can be updated over USB, Bluetooth, or Wi-Fi, depending on what the hardware supports. The steps are much the same for every radio that uses the same method.</p>
+              <p>The <a href="https://docs.meshcore.io/faq/#71-q-how-to-update-nrf-rak-t114-seeed-xiao-companion-repeater-and-room-server-firmware-over-the-air-using-the-new-simpler-dfu-app" target="_blank" rel="noopener">official FAQ</a> explains how, and there are video guides on YouTube. If you get stuck, <a href="../contact/">ask the community</a>.</p>
+            </details>
+            <details id="faq-power-cut">
+              <summary>Does it work in a power cut?</summary>
+              <p>As long as the radios stay on, the mesh keeps working.</p>
+              <p>Your companion can still send and receive messages if it has its own battery, or if you plug it into a power bank. If you use it with the app, keep your phone, tablet, or computer charged too.</p>
+              <p>Repeaters vary. Solar ones carry on as normal. Mains-powered ones with a backup battery keep going until it runs flat, but those without one switch off straight away. If some repeaters go offline, some paths break, and messages may not get as far as usual.</p>
+            </details>
+            <details id="faq-weather">
+              <summary>Does it work in storms and bad weather?</summary>
+              <p>Rain itself barely affects the signal, but storms can still take parts of the mesh offline. They can cause <a href="#faq-power-cut">power cuts</a>, strong winds have brought down masts and antennas before, and some owners take their equipment down before a storm to protect it. Until those repeaters are back, some paths break and messages may not get as far as usual.</p>
+              <p>Solar repeaters can also struggle in winter, when short, grey days don't give them enough power. That often improves once their owners see how much less power the panel makes in winter than in summer, and upgrade the setup.</p>
+            </details>
+            <details id="faq-emergency">
+              <summary>Can I rely on it in an emergency?</summary>
+              <p>No. MeshCore isn't as reliable as a landline or a mobile network, or even a messaging app like WhatsApp. Don't use it when you need communication you can count on.</p>
+              <p>It can still be useful as a backup. It doesn't depend on the internet, the phone networks, or any central service, so it can keep working, even if poorly, when those are down. Some emergency planners use it this way: in New Zealand, Tairāwhiti Emergency Management worked with a member of the MeshCore team to <a href="https://www.nzherald.co.nz/gisborne-herald/news/self-taught-local-develops-emergency-communication-network-with-tairawhiti-authorities/S5XX55RHTFAQHMRF5II3D2KYKM/" target="_blank" rel="noopener">build a regional network</a>, as one of several backup ways to communicate.</p>
+              <p>Don't rely on it to call for help. In an emergency, always call 999. The mesh runs on cheap hardware, set up and looked after by volunteers, and nothing guarantees a message gets through.</p>
+              <p>Used with those limits in mind, it's a handy backup and a fun hobby.</p>
+            </details>
+        </section>
+
+        <p>Still have questions? See how to <a href="../contact/">get in touch with the community</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <h2 class="footer__title">Crawley Mesh Community <span class="footer__since">Since 2025</span></h2>
+      <p class="footer__text">A site to help people in the area to get on the mesh and to improve coverage in and around Crawley. Maintained by local users in their spare time. Not affiliated with the MeshCore project.</p>
+      <p class="footer-links"><a href="../contact/">Contact</a> <a href="../sitemap/">Sitemap</a> <a href="../privacy/">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

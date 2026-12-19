@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Letter - Crawley Mesh Community</title>
+  <!-- A4 letter. Click the text below the header to edit it, then print or
+       save as PDF at actual size (100%). -->
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400 700; src: url("../fonts/ibm-plex-sans-var.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("../fonts/jetbrains-mono-var.woff2") format("woff2"); }
+    @page { size: A4; margin: 18mm 20mm 20mm; }
+    html, body { margin: 0; }
+    body { background: #f4f4f5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .page {
+      box-sizing: border-box;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 18mm 20mm 20mm;
+      background: #ffffff;
+      color: #18181b;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 11pt;
+      line-height: 1.55;
+    }
+
+    .letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8mm;
+      padding-bottom: 6mm;
+      border-bottom: 0.6mm solid;
+      border-image: linear-gradient(90deg, #8b5cf6, #b794ff) 1;
+    }
+    .brand { display: flex; align-items: center; gap: 3.5mm; }
+    /* Logo's left edge lines up with the text below. */
+    .brand img { display: block; width: 14mm; height: 14mm; margin-left: -1.8mm; }
+    .brand span {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 15pt;
+      font-weight: 700;
+      font-variant-ligatures: none;
+    }
+    .contact { margin: 0; font-size: 9.5pt; line-height: 1.5; text-align: right; }
+    .contact .site { color: #5b21b6; font-weight: 600; }
+
+    .body { margin-top: 14mm; }
+    .body:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 3mm; }
+    .body p { margin: 0 0 1em; }
+    .body .gap { margin-bottom: 2.5em; }
+
+    /* Printed, the page margins come from @page. */
+    @media print {
+      body { background: none; }
+      .page { width: auto; min-height: 0; margin: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="letterhead">
+      <div class="brand">
+        <img src="../logo/logo-on-light.svg" alt="">
+        <span>Crawley Mesh Community</span>
+      </div>
+      <p class="contact">
+        <span class="site">crawleymesh.uk</span><br>
+        contact@crawleymesh.uk
+      </p>
+    </header>
+
+    <div class="body" contenteditable="true" spellcheck="true">
+      <p class="gap">Recipient name<br>Address line 1<br>Address line 2<br>Town<br>Postcode</p>
+      <p class="gap">1 January 2027</p>
+      <p>Dear Recipient name,</p>
+      <p>Write your letter here. Click anywhere in this text to edit it, then print the page or save it as a PDF.</p>
+      <p>Keep it short and friendly, and say how the reader can get in touch or join in.</p>
+      <p class="gap">Yours sincerely,</p>
+      <p>Your name<br>Crawley Mesh Community</p>
+    </div>
+  </div>
+</body>
+</html>

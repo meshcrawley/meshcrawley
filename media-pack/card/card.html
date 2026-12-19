@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Card - Crawley Mesh Community</title>
+  <!-- 85 x 55 mm card with 3 mm bleed on each side, for print shops: page 1
+       is dark, page 2 is light. For printing at home, use card-sheet.html.
+       On screen, it shows the cards trimmed. -->
+  <link rel="stylesheet" href="card.css">
+  <style>
+    @page { size: 91mm 61mm; margin: 0; }
+    .card { --bleed: 3mm; break-after: page; }
+    .card:last-child { break-after: auto; }
+    @media screen { .card { --bleed: 0mm; margin: 5mm auto; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img src="../logo/logo-on-dark.svg" alt="">
+      <span>Crawley Mesh Community</span>
+    </div>
+    <p class="details">
+      <span class="site">crawleymesh.uk</span><br>
+      contact@crawleymesh.uk
+    </p>
+  </div>
+
+  <div class="card card--light">
+    <div class="brand">
+      <img src="../logo/logo-on-light.svg" alt="">
+      <span>Crawley Mesh Community</span>
+    </div>
+    <p class="details">
+      <span class="site">crawleymesh.uk</span><br>
+      contact@crawleymesh.uk
+    </p>
+  </div>
+</body>
+</html>

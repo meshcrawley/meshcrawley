@@ -1,0 +1,2175 @@
+/* ==========================================================================
+   Crawley Mesh Community - style.css
+
+   The site's only stylesheet. Dark theme, mobile first.
+   ========================================================================== */
+
+/* --- Fonts ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-var.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-var.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg: #18181b;          /* Page background (Tailwind zinc-900). */
+  --bg-deep: #0f0f11;     /* Code blocks, header, and footer. */
+  --surface: #27272a;     /* Panels (Tailwind zinc-800). */
+  --line: #3f3f46;        /* Decorative borders (Tailwind zinc-700). */
+  --line-strong: #52525b; /* Stronger borders (Tailwind zinc-600). */
+  --text: #f4f4f5;        /* Main text (Tailwind zinc-100). */
+  --muted: #a1a1aa;       /* Secondary text (Tailwind zinc-400). */
+  --violet: #b794ff;      /* Main accent. */
+  --violet-deep: #5b21b6; /* Button fills (Tailwind violet-800). */
+  --purple: #8b5cf6;      /* Second accent (Tailwind violet-500). */
+  --gradient: linear-gradient(90deg, var(--purple), var(--violet));
+
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono",
+    "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --wrap: 50rem; /* 800px single column. */
+  --gutter: 1rem;
+}
+
+/* --- Reset-ish ------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  /* Faint dot grid. */
+  background-image: radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+/* Monospace for headings, the menu, buttons, labels, and code. */
+h1,
+h2,
+h3,
+h4,
+code,
+kbd,
+pre,
+samp,
+.brand,
+.site-nav,
+.btn,
+.panel__title,
+thead th {
+  font-family: var(--mono);
+  /* Turns off ligatures. */
+  font-variant-ligatures: none;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hides [hidden] elements, whatever their display value. */
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--violet);
+  color: var(--bg);
+}
+
+/* --- Accessibility helpers ------------------------------------------------ */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--violet);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+
+/* No focus ring on main when the skip link focuses it. */
+main:focus {
+  outline: none;
+}
+
+/* --- Typography ----------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 2rem 0 1rem;
+  line-height: 1.25;
+  font-weight: 700;
+  /* Tighter word gaps for monospace headings. */
+  word-spacing: -0.2em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: clamp(1.9rem, 7vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+h3,
+h4 {
+  margin-top: 1.75rem;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+p,
+ul,
+ol,
+dl,
+pre,
+table,
+figure,
+details {
+  margin: 0 0 1.25rem;
+}
+
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+strong {
+  color: var(--text);
+}
+
+/* No italics: emphasis shows as bold. */
+em,
+i,
+cite,
+dfn {
+  font-style: normal;
+  font-weight: 700;
+}
+
+small {
+  color: var(--muted);
+}
+
+hr {
+  margin: 2rem 0; /* Matches the gap above an h2. */
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+/* Shrinks code to match the surrounding text. */
+code {
+  font-size: 0.92em;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--violet); /* Matches links. */
+}
+
+/* --- Links ---------------------------------------------------------------- */
+
+a {
+  color: var(--violet);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Violet highlight on hover. */
+a:hover {
+  background: var(--violet);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+/* Arrow after new-tab links, announced as '(opens in a new tab)'. */
+a[target="_blank"]::after {
+  content: "\00a0\2197";
+  content: "\00a0\2197" / " (opens in a new tab)";
+  font-size: 0.85em;
+}
+
+/* --- Layout --------------------------------------------------------------- */
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+/* Home page sections, spaced by top padding only. */
+.section {
+  padding-top: 2.5rem;
+}
+
+@media (min-width: 46rem) {
+  .section {
+    padding-top: 3rem;
+  }
+}
+
+.section > :first-child,
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.section > :last-child {
+  margin-bottom: 0;
+}
+
+/* --- Header + nav --------------------------------------------------------- */
+
+/* Thin line below, matching the footer's. */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+/* Stays at the top while the page scrolls under it, on screens tall enough to spare the room. */
+@media (min-height: 30rem) {
+  html {
+    scroll-padding-top: 6.25rem; /* Header height plus the usual 1.5rem. */
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+}
+
+/* While the small-screen menu is open it scrolls with the page, so its last links stay reachable. */
+@media (width < 52rem) {
+  .site-header:has(.nav-toggle[aria-expanded="true"]) {
+    position: static;
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  /* Small screens: fills the space beside the menu button and wraps. */
+  flex: 1 1 0;
+  min-width: 0;
+  line-height: 1.25;
+  padding-block: 0.25rem;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+/* Radio-mast logo, sized to the wordmark. */
+.brand__mark {
+  display: block;
+  width: 1.75em;
+  height: 1.75em;
+  flex: none;
+}
+
+/* No hover effect. */
+.brand:hover {
+  background: none;
+  color: var(--text);
+}
+
+/* Small screens: nav on its own row under the brand. */
+.site-nav {
+  flex-basis: 100%;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li + li {
+  margin-top: 0;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44px touch target. */
+  padding: 0 0.6rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Current page: white and bold, with a grey bar underneath. */
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--line);
+}
+
+/* Menu button for small screens, shown by site.js. */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+.nav-toggle__bar {
+  fill: currentColor;
+  transform-origin: 10px 10px;
+}
+
+/* Open: the three bars turn into a cross. */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-toggle__bar {
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+}
+
+/* Small-screen menu: hidden until opened, then full-width rows. */
+@media (width < 52rem) {
+  .nav-toggle[aria-expanded="false"] + .site-nav {
+    display: none;
+  }
+
+  .nav-toggle:not([hidden]) + .site-nav > ul {
+    flex-direction: column;
+    gap: 0;
+    padding-block: 0.25rem 0.5rem;
+  }
+
+  .nav-toggle:not([hidden]) + .site-nav a {
+    display: flex;
+    padding-inline: 0.75rem;
+  }
+
+  .nav-toggle:not([hidden]) + .site-nav a[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--line);
+  }
+}
+
+/* Wide screens: everything in one row, no menu button. */
+@media (width >= 52rem) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+    padding-block: 0;
+  }
+
+  /* Links fill the full header height. */
+  .site-nav a {
+    min-height: 3.5rem;
+  }
+
+  .brand {
+    flex: none;
+  }
+
+  .site-nav {
+    flex-basis: auto;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+}
+
+@media (width >= 52rem) and (min-height: 30rem) {
+  html {
+    scroll-padding-top: 5rem; /* Header height plus the usual 1.5rem. */
+  }
+}
+
+/* --- Menu groups: an item with a list of links (opened by site.js) ------- */
+
+.site-nav__group {
+  position: relative;
+}
+
+/* Without JavaScript the lists stay hidden and the items link to their pages. */
+.site-nav__group:not(.site-nav__group--enhanced) .site-nav__sub {
+  display: none;
+}
+
+/* One link per row. */
+.site-nav .site-nav__sub {
+  display: block;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+}
+
+/* Looks like the other menu links, with a chevron. */
+.site-nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Points down when closed, up when open. */
+.site-nav__toggle::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.site-nav__toggle[aria-expanded="true"]::after {
+  transform: translateY(20%) rotate(-135deg);
+}
+
+.site-nav__toggle:hover,
+.site-nav__toggle[aria-expanded="true"] {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* The item whose list holds the current page looks current too. */
+.site-nav__group:has([aria-current="page"]) > :is(.site-nav__toggle, .site-nav__parent) {
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--line);
+}
+
+/* Current page inside a list: a bar on the left. */
+.site-nav .site-nav__sub a[aria-current="page"] {
+  box-shadow: inset 3px 0 0 var(--line);
+}
+
+/* Small screens: the list opens in place, indented. */
+@media (width < 52rem) {
+  .site-nav__toggle {
+    width: 100%;
+    padding-inline: 0.75rem;
+  }
+
+  .site-nav .site-nav__sub {
+    padding: 0 0 0.25rem 1rem;
+  }
+
+  .site-nav__group:has([aria-current="page"]) > .site-nav__toggle {
+    box-shadow: inset 3px 0 0 var(--line);
+  }
+}
+
+/* Wide screens: the list drops down under its item. */
+@media (width >= 52rem) {
+  .site-nav__toggle {
+    min-height: 3.5rem;
+  }
+
+  .site-nav .site-nav__sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 60;
+    min-width: 13rem;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-deep);
+  }
+
+  /* Near the right edge: the list lines up with the item's right side. */
+  .site-nav .site-nav__group--end .site-nav__sub {
+    right: 0;
+    left: auto;
+  }
+
+  .site-nav .site-nav__sub a {
+    display: flex;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    white-space: nowrap;
+  }
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  padding-top: 2.5rem; /* Top only: the next section adds the gap. */
+  isolation: isolate;
+}
+
+/* Soft purple-to-violet glow behind the hero. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -4rem;
+  /* Centred, within the page edges. */
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(36rem, 100%);
+  aspect-ratio: 577 / 310;
+  background: var(--gradient);
+  opacity: 0.14;
+  filter: blur(64px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Violet gradient text, lighter at the top, repeated on each line. */
+.hero h1 {
+  background: linear-gradient(var(--violet) 20%, var(--purple));
+  background-size: 100% 1lh;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Short shadow in the page colour. */
+  filter: drop-shadow(0 1px 1.5px var(--bg));
+}
+
+/* Top padding only. */
+.page-hero {
+  padding-top: 2.5rem;
+}
+
+/* Short feature list in the home hero. */
+.features {
+  margin: 1.5rem 0;
+}
+
+/* --- Buttons --------------------------------------------------------------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actions li + li {
+  margin-top: 0;
+}
+
+/* White on deep violet, no border. Dark on violet on hover. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--violet-deep);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--violet);
+  color: var(--bg);
+}
+
+/* --- Link list (home page links): two compact columns from 40rem ------- */
+
+.link-groups {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+}
+
+@media (min-width: 40rem) {
+  .link-groups {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.link-groups h3 {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.link-list {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list:last-child {
+  margin-bottom: 0;
+}
+
+.link-list li {
+  margin: 0 0 0.6rem;
+}
+
+.link-list a {
+  font-weight: 700;
+}
+
+/* Short description on its own line under the link. */
+.link-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* --- Mesh animation (FAQ page, driven by meshsim.js) ---------------------- */
+
+/* Same maximum width as the host page's hop animation, so labels match in size. */
+.meshsim__svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.ms-link {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+
+.ms-route-line {
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.3;
+}
+
+/* Hides the links and the route behind each icon. */
+.ms-node-bg {
+  fill: var(--bg);
+}
+
+.ms-user {
+  fill: var(--violet);
+}
+
+/* The repeater icon copies the logo's shapes and colours. */
+.ms-wave {
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.ms-wave--inner {
+  stroke: var(--violet);
+}
+
+.ms-wave--outer {
+  stroke: var(--text);
+}
+
+.ms-mast {
+  fill: var(--text);
+  stroke: var(--text);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.ms-mast-top {
+  fill: var(--purple);
+}
+
+.ms-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 15px;
+}
+
+/* Messages are envelopes: filled violet for flood, outlined purple for direct. */
+.ms-env__flap {
+  fill: none;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.ms-pkt--flood .ms-env__body {
+  fill: var(--violet);
+}
+
+.ms-pkt--flood .ms-env__flap {
+  stroke: var(--bg);
+}
+
+.ms-pkt--direct .ms-env__body {
+  fill: var(--bg);
+  stroke: var(--purple);
+  stroke-width: 1.5;
+}
+
+.ms-pkt--direct .ms-env__flap {
+  stroke: var(--purple);
+}
+
+/* A confirmation (ack) is a white tick. */
+.ms-pkt--ack {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ms-pkt--faint {
+  opacity: 0.3;
+}
+
+.ms-ripple {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.ms-ripple--flood {
+  stroke: var(--violet);
+}
+
+.ms-ripple--direct {
+  stroke: var(--purple);
+}
+
+.ms-ripple--ack {
+  stroke: var(--text);
+}
+
+.ms-mark {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ms-mark--ok {
+  fill: var(--violet);
+}
+
+.ms-mark--dup,
+.ms-legend-mark {
+  fill: var(--muted);
+  color: var(--muted);
+}
+
+.meshsim__steps {
+  margin: 0 0 1rem;
+  padding-left: 2.5rem;
+  font-size: 0.9375rem;
+}
+
+.meshsim__step {
+  position: relative;
+  margin: 0;
+  padding: 0.3rem 0;
+}
+
+/* Bar down the left edge, violet on the step being played. */
+.meshsim__step::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -2.5rem;
+  border-left: 3px solid var(--line);
+  pointer-events: none;
+}
+
+/* The step as a button: fills the row, including its number. */
+.meshsim__jump {
+  display: block;
+  width: calc(100% + 2.5rem);
+  min-height: 2.75rem;
+  margin: -0.3rem 0 -0.3rem -2.5rem;
+  padding: 0.3rem 0 0.3rem 2.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.meshsim__jump:hover strong {
+  color: var(--violet);
+}
+
+.meshsim__step.is-current::before {
+  border-left-color: var(--violet);
+}
+
+.meshsim__step.is-current::marker {
+  color: var(--violet);
+  font-weight: 700;
+}
+
+/* Once the animation has started, the other steps are dimmed. */
+.meshsim__steps:has(.is-current) .meshsim__step:not(.is-current) {
+  color: var(--muted);
+}
+
+/* Legend on its own row, then the button with the hint beside it. */
+.meshsim__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.meshsim__hint {
+  margin: 0;
+}
+
+.meshsim__legend {
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.meshsim__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+}
+
+.meshsim__legend svg {
+  width: 0.85em;
+  height: 0.85em;
+  overflow: visible;
+}
+
+.ms-legend-mark {
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.meshsim__toggle {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.meshsim__toggle:hover {
+  border-color: var(--violet);
+}
+
+/* --- Star (before the recommended app's heading) ----------------------- */
+
+.star {
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.35em;
+  vertical-align: -0.05em;
+  fill: var(--violet);
+}
+
+/* --- Coverage map (home page, an iframe from MeshMapper, loaded by site.js) */
+
+.map {
+  display: block;
+  width: 100%;
+  /* Portrait on phones, but short enough to leave page to scroll past. */
+  aspect-ratio: 4 / 5;
+  max-height: 75vh;
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+@media (min-width: 40rem) {
+  .map {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 52rem) {
+  .map {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Before loading: the button and a note, centred over a faded screenshot of the map. */
+.map--waiting {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  text-align: center;
+  background:
+    linear-gradient(color-mix(in srgb, var(--bg) 86%, transparent), color-mix(in srgb, var(--bg) 86%, transparent)),
+    url("../img/coverage-preview.jpg") center / cover,
+    var(--surface);
+}
+
+.map__load {
+  gap: 0.5rem;
+  border: 0;
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.map__icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: currentColor;
+}
+
+.map__note {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+/* --- Hop animation (host page): a message passing from repeater to repeater */
+
+.hop {
+  margin: 0 0 1.25rem;
+}
+
+.hop__svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+/* The message: a small envelope that travels behind the radios' icons. */
+.hop__packet {
+  opacity: 0;
+}
+
+.hop__envelope {
+  fill: var(--violet);
+}
+
+.hop__flap {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.hop__ripple {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hop__done {
+  fill: var(--violet);
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* The reply's tick at the first companion, only shown while the animation plays. */
+.hop__done--back {
+  opacity: 0;
+}
+
+/* The whole diagram is a hidden tick box: clicking, tapping, or Space pauses it. */
+.anim-toggle {
+  display: block;
+  cursor: pointer;
+}
+
+.anim-toggle:has(input:focus-visible) {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+
+/* A message goes out and a reply comes back, then a pause, on repeat (10s a round). */
+@media (prefers-reduced-motion: no-preference) {
+  .hop__packet {
+    animation: hop-packet 10s ease-in-out infinite;
+  }
+
+  .hop__ripple--1 {
+    animation: hop-ripple-1 10s ease-out infinite;
+  }
+
+  .hop__ripple--2 {
+    animation: hop-ripple-2 10s ease-out infinite;
+  }
+
+  .hop__ripple--3 {
+    animation: hop-ripple-3 10s ease-out infinite;
+  }
+
+  .hop__ripple--4 {
+    animation: hop-ripple-4 10s ease-out infinite;
+  }
+
+  .hop__done {
+    animation: hop-done 10s infinite;
+  }
+
+  .hop__done--back {
+    animation-name: hop-done-back;
+  }
+
+  .hop:has(.anim-toggle input:checked) :is(.hop__packet, .hop__ripple, .hop__done) {
+    animation-play-state: paused;
+  }
+}
+
+/* With reduced motion nothing moves, so there's nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .anim-toggle {
+    cursor: auto;
+  }
+
+  .anim-toggle input {
+    display: none;
+  }
+}
+
+@keyframes hop-packet {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  2% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  10%,
+  13% {
+    transform: translateX(90px);
+  }
+
+  21%,
+  24% {
+    transform: translateX(180px);
+  }
+
+  32% {
+    opacity: 1;
+    transform: translateX(270px);
+  }
+
+  35%,
+  40% {
+    opacity: 0;
+    transform: translateX(270px);
+  }
+
+  42% {
+    opacity: 1;
+    transform: translateX(270px);
+  }
+
+  50%,
+  53% {
+    transform: translateX(180px);
+  }
+
+  61%,
+  64% {
+    transform: translateX(90px);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  75%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+/* Each radio's ripple, when it sends or passes the message on. */
+@keyframes hop-ripple-1 {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+
+  8%,
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes hop-ripple-2 {
+  0%,
+  10% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  10.5% {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+
+  18% {
+    opacity: 0;
+    transform: scale(2);
+  }
+
+  18.1%,
+  61% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  61.5% {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+
+  69%,
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes hop-ripple-3 {
+  0%,
+  21% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  21.5% {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+
+  29% {
+    opacity: 0;
+    transform: scale(2);
+  }
+
+  29.1%,
+  50% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  50.5% {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+
+  58%,
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes hop-ripple-4 {
+  0%,
+  40% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  40.5% {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+
+  48%,
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes hop-done {
+  0%,
+  32% {
+    opacity: 0;
+  }
+
+  34%,
+  88% {
+    opacity: 1;
+  }
+
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hop-done-back {
+  0%,
+  72% {
+    opacity: 0;
+  }
+
+  74%,
+  88% {
+    opacity: 1;
+  }
+
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --- Gallery (host page photos): one per row, three across from 40rem --- */
+
+.gallery {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery li + li {
+  margin-top: 0;
+}
+
+@media (min-width: 40rem) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gallery a {
+  display: block;
+}
+
+/* The link's hidden text says it opens in a new tab, so no arrow. */
+.gallery a::after,
+.photos a::after {
+  content: none;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+}
+
+.gallery a:hover img {
+  border-color: var(--violet);
+}
+
+/* --- Power animation (solar page): sun to panel to controller to battery to radio */
+
+.power {
+  margin: 0 0 1.25rem;
+}
+
+.power__svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.power__sun,
+.power__moon {
+  fill: var(--violet);
+}
+
+/* The moon only shows at night, so it's hidden when nothing moves. */
+.power__night {
+  opacity: 0;
+}
+
+.power__rays {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.power__panel,
+.power__chip,
+.power__cell {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1.8;
+}
+
+.power__grid {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 1.2;
+}
+
+.power__pins {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.power__nub {
+  fill: var(--text);
+}
+
+/* The battery's charge level, drawn from the left. */
+.power__level {
+  fill: var(--violet);
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0.7);
+}
+
+/* The three links are always carrying power. */
+.power__link {
+  stroke: var(--violet);
+}
+
+/* Power is shown as small lightning bolts. */
+.power__packet {
+  fill: var(--violet);
+  stroke: var(--bg);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  opacity: 0;
+}
+
+.power__ripple {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A 12 second day and night: the sun charges the battery in the day and the panel stops at night, while the battery keeps feeding the radio, which keeps sending signals. */
+@media (prefers-reduced-motion: no-preference) {
+  .power__rays {
+    animation: power-rays 3s ease-in-out infinite;
+  }
+
+  .power__day,
+  .power__charge {
+    animation: power-day 12s ease-in-out infinite;
+  }
+
+  .power__night {
+    animation: power-night 12s ease-in-out infinite;
+  }
+
+  .power__link--day {
+    animation: power-link-day 12s linear infinite;
+  }
+
+  .power__packet--charge {
+    animation: power-charge 4s linear infinite;
+  }
+
+  .power__packet--charge.power__packet--2 {
+    animation-delay: -1.33s;
+  }
+
+  .power__packet--charge.power__packet--3 {
+    animation-delay: -2.67s;
+  }
+
+  .power__packet--drain {
+    animation: power-drain 3s linear infinite;
+  }
+
+  .power__packet--drain.power__packet--2 {
+    animation-delay: -1s;
+  }
+
+  .power__packet--drain.power__packet--3 {
+    animation-delay: -2s;
+  }
+
+  .power__level {
+    animation: power-level 12s ease-in-out infinite;
+  }
+
+  .power__ripple {
+    animation: power-ripple 3s ease-out infinite;
+  }
+
+  .power__ripple--2 {
+    animation-delay: -1.5s;
+  }
+
+  .power:has(.anim-toggle input:checked) .power__svg * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes power-rays {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Power travels from the panel to the battery. Three bolts, spaced out, keep it flowing without a gap. */
+@keyframes power-charge {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  47% {
+    transform: translate(95px, 0);
+  }
+
+  94% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(195px, -40px);
+  }
+}
+
+/* Power travels from the battery, through the controller, to the radio, in a steady stream too. */
+@keyframes power-drain {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate(-100px, 40px);
+  }
+
+  94% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0, 80px);
+  }
+}
+
+/* A signal ring spreads out from the radio. Two rings, half a loop apart, keep it going. */
+@keyframes power-ripple {
+  0% {
+    opacity: 1;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+/* The battery fills in the day and drains slowly at night, but never runs out. */
+@keyframes power-level {
+  0%,
+  100% {
+    transform: scaleX(0.55);
+  }
+
+  50% {
+    transform: scaleX(0.9);
+  }
+}
+
+/* Day: the sun is out and power flows from the panel. Night: the moon is out and it stops. */
+@keyframes power-day {
+  0%,
+  44% {
+    opacity: 1;
+  }
+
+  54%,
+  94% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes power-night {
+  0%,
+  44% {
+    opacity: 0;
+  }
+
+  54%,
+  94% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The panel's link goes quiet at night. */
+@keyframes power-link-day {
+  0%,
+  44% {
+    stroke: var(--violet);
+  }
+
+  54%,
+  94% {
+    stroke: var(--line-strong);
+  }
+
+  100% {
+    stroke: var(--violet);
+  }
+}
+
+/* --- Photos (solar guide): one or two across, as large as the column allows --- */
+
+/* Two photos share a row; one photo gets the whole row. */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.photos li + li {
+  margin-top: 0;
+}
+
+.photos a {
+  display: block;
+}
+
+/* No link background on hover: it would show beside narrow photos. */
+.photos a:hover {
+  background: none;
+}
+
+/* Photos keep their shape. Tall ones are limited in height, and centred. */
+.photos img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 38rem;
+  margin-inline: auto;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.photos a:hover img {
+  border-color: var(--violet);
+}
+
+/* --- Panels (boxes with a title on the border) ---------------------------- */
+
+/* The top margin leaves room for the title above the box. */
+.panel {
+  position: relative;
+  margin: 2rem 0 1.5rem;
+  padding: 1.75rem 1rem 1rem;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+}
+
+:is(h2, h3, h4) + .panel {
+  margin-top: 1.75rem;
+}
+
+.panel__title {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  margin: 0;
+  padding: 0 0.5ch;
+  transform: translateY(-50%);
+  background: var(--bg);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  .panel {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+}
+
+/* Key / value list, e.g. radio settings. */
+.kv {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.kv > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr;
+  gap: 1rem;
+}
+
+.kv dt {
+  color: var(--muted);
+}
+
+.kv dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Plain definition lists, e.g. 'what each command does'. */
+dl:not(.kv) dt {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+dl:not(.kv) dt:first-child {
+  margin-top: 0;
+}
+
+dl:not(.kv) dd {
+  margin: 0.25rem 0 0 2ch;
+  padding-left: 1.5ch;
+  border-left: 1px solid var(--line);
+}
+
+/* --- Code blocks ---------------------------------------------------------- */
+
+.code {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--violet);
+  background: var(--bg-deep);
+}
+
+
+.code pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.code pre:focus-visible {
+  outline-offset: -3px;
+}
+
+/* --- Numbered steps ------------------------------------------------------ */
+
+.steps {
+  margin: 0 0 1.25rem;
+  padding-left: 1.75rem;
+}
+
+.steps > li {
+  margin: 0 0 1.25rem;
+  padding-left: 0.35rem;
+}
+
+.steps > li::marker {
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.steps > li > :last-child {
+  margin-bottom: 0;
+}
+
+/* --- Tables --------------------------------------------------------------- */
+
+.table-wrap {
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+
+.table-wrap:focus-visible {
+  outline-offset: 2px;
+}
+
+table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 40rem) {
+  table {
+    font-size: 0.9375rem;
+  }
+}
+
+caption {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+th,
+td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 0.75rem;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  th,
+  td {
+    padding: 0.6rem 0.75rem;
+  }
+}
+
+thead th {
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+tbody th {
+  color: var(--text);
+  font-weight: 700;
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+tfoot td,
+tfoot th {
+  border-top: 2px solid var(--line-strong);
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Details / FAQ: the browser's own disclosure arrow, in violet -------- */
+
+details {
+  border-bottom: 1px solid var(--line);
+}
+
+details:first-of-type,
+h2 + details,
+h3 + details {
+  border-top: 1px solid var(--line);
+}
+
+
+details + details {
+  margin-top: -1.25rem;
+}
+
+summary {
+  padding: 0.85rem 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+summary::marker {
+  color: var(--violet);
+}
+
+summary:hover {
+  color: var(--violet);
+}
+
+details > :not(summary) {
+  margin-left: 1.15em;
+}
+
+details > :last-child {
+  margin-bottom: 1.25rem;
+}
+
+/* --- Table of contents ---------------------------------------------------- */
+
+.toc {
+  margin: 1.5rem 0;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 1.75rem;
+}
+
+.toc li::marker {
+  color: var(--muted);
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+.site-footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding-block: 2rem 2.5rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg-deep);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.footer__title {
+  margin: 0 0 0.75rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+/* 'Since 2025' line: small and spaced, between two hairlines. */
+.footer__since {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.footer__since::before,
+.footer__since::after {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.footer__text {
+  margin: 0 0 0.75rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.5rem;
+  margin: 0;
+}
+
+/* White and underlined. */
+.footer-links a {
+  display: inline-block;
+  padding-block: 0.4rem; /* Bigger touch target. */
+  color: var(--text);
+}
+
+.footer-links a:hover {
+  color: var(--bg);
+}
+
+/* Current page: plain bold text, no underline. */
+.footer-links a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* --- Forced colours (Windows High Contrast etc.) -------------------------- */
+
+@media (forced-colors: active) {
+  .hero h1 {
+    background: none;
+    color: CanvasText;
+    filter: none;
+  }
+
+  .site-nav a[aria-current="page"] {
+    border: 2px solid CanvasText;
+  }
+
+  .site-nav__group:has([aria-current="page"]) > .site-nav__toggle {
+    border: 2px solid CanvasText;
+  }
+
+  .btn,
+  .panel {
+    border: 1px solid CanvasText;
+  }
+
+  .meshsim__step.is-current::before {
+    border-left-color: Highlight;
+  }
+
+  .star {
+    fill: CanvasText;
+  }
+}
+
+/* --- Print: light theme --------------------------------------------------- */
+
+@media print {
+  :root {
+    --bg: #fff;
+    --bg-deep: #fff;
+    --surface: #f4f4f5;
+    --text: #000;
+    --muted: #3f3f46;
+    --violet: #000;
+    --violet-deep: #fff;
+    --purple: #000;
+    --line: #a1a1aa;
+    --line-strong: #71717a;
+  }
+
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .hero::before,
+  .actions {
+    display: none !important;
+  }
+
+  .hero h1 {
+    background: none;
+    color: #000;
+    filter: none;
+  }
+
+  a[target="_blank"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+
+  .panel,
+  .code,
+  table,
+  figure {
+    break-inside: avoid;
+  }
+
+  .ms-mast-top {
+    fill: var(--text);
+  }
+
+  .map {
+    display: none;
+  }
+}

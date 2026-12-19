@@ -1,0 +1,29 @@
+# Hidden files and folders: OS metadata, editor settings, local environments,
+# caches.
+.*
+
+# ...except these.
+!.gitignore
+!.github/
+!.well-known/
+
+# Windows system files
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editor backups and temporary files
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Python (tools/)
+__pycache__/
+*.pyc
+
+# Logs and dependencies
+*.log
+node_modules/

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Card sheet - Crawley Mesh Community</title>
+  <!-- A4 sheet of 8 cards (85 x 55 mm, each with 3 mm bleed) and cut marks,
+       for printing at home: page 1 is dark, page 2 is light. Print at actual
+       size (100%). -->
+  <link rel="stylesheet" href="card.css">
+  <style>
+    @page { size: A4; margin: 0; }
+    .sheet { position: relative; width: 210mm; height: 297mm; background: #ffffff; break-after: page; overflow: hidden; }
+    .sheet:last-child { break-after: auto; }
+    @media screen { .sheet { margin: 0 auto 5mm; } }
+    /* 2 x 4 cards with bleed (91 x 61 mm each), centred. */
+    .grid { position: absolute; left: 14mm; top: 26.5mm; display: grid; grid-template-columns: 91mm 91mm; grid-template-rows: repeat(4, 61mm); }
+    .card { --bleed: 3mm; }
+    .marks { position: absolute; inset: 0; width: 210mm; height: 297mm; }
+    .marks line { stroke: #18181b; stroke-width: 0.2; }
+  </style>
+</head>
+<body>
+  <template id="card">
+    <div class="card">
+      <div class="brand">
+        <img src="../logo/logo-on-dark.svg" alt="">
+        <span>Crawley Mesh Community</span>
+      </div>
+      <p class="details">
+        <span class="site">crawleymesh.uk</span><br>
+        contact@crawleymesh.uk
+      </p>
+    </div>
+  </template>
+
+  <div class="sheet"><div class="grid"></div></div>
+  <div class="sheet" data-light><div class="grid"></div></div>
+
+  <script>
+    // Fills each sheet with 8 cards and draws cut marks at the trim lines.
+    const svg = "http://www.w3.org/2000/svg";
+    const xs = [17, 102, 108, 193];
+    const ys = [29.5, 84.5, 90.5, 145.5, 151.5, 206.5, 212.5, 267.5];
+    const lines = [
+      ...xs.flatMap(x => [[x, 15, x, 24], [x, 273, x, 282]]),
+      ...ys.flatMap(y => [[2, y, 11, y], [199, y, 208, y]]),
+    ];
+    for (const sheet of document.querySelectorAll(".sheet")) {
+      const light = sheet.hasAttribute("data-light");
+      for (let i = 0; i < 8; i++) {
+        const card = document.getElementById("card").content.firstElementChild.cloneNode(true);
+        if (light) {
+          card.classList.add("card--light");
+          card.querySelector("img").src = "../logo/logo-on-light.svg";
+        }
+        sheet.querySelector(".grid").append(card);
+      }
+      const marks = document.createElementNS(svg, "svg");
+      marks.setAttribute("class", "marks");
+      marks.setAttribute("viewBox", "0 0 210 297");
+      marks.setAttribute("aria-hidden", "true");
+      for (const [x1, y1, x2, y2] of lines) {
+        const line = document.createElementNS(svg, "line");
+        Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => line.setAttribute(k, v));
+        marks.append(line);
+      }
+      sheet.append(marks);
+    }
+  </script>
+</body>
+</html>

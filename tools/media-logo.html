@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Media pack logo template</title>
+  <meta name="robots" content="noindex">
+  <!-- Logo PNGs for media-pack/logo/png/. Pick one with the hash: #mark-dark,
+       #mark-white, #name-dark, or #name-white. Rendered by tools/render-images.sh. -->
+  <style>
+    @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: block; src: url("../site/assets/fonts/jetbrains-mono-var.woff2") format("woff2"); }
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body {
+      display: grid;
+      place-items: center;
+      background: #18181b;
+      color: #f4f4f5;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-variant-ligatures: none;
+    }
+    body.white { background: #ffffff; color: #18181b; }
+    [hidden] { display: none !important; }
+    .mark { display: block; width: 70vmin; height: 70vmin; }
+    /* Logo and name, as in the site header. */
+    .name { display: flex; align-items: center; gap: 0.55em; font-size: 128px; font-weight: 700; line-height: 1.25; }
+    .name img { display: block; width: 1.75em; height: 1.75em; }
+  </style>
+</head>
+<body>
+  <img class="mark" id="mark" src="../media-pack/logo/logo-on-dark.svg" alt="">
+  <div class="name" id="name" hidden><img src="../media-pack/logo/logo-on-dark.svg" alt=""><span>Crawley Mesh Community</span></div>
+
+  <script>
+    function show() {
+      const [kind, bg] = (location.hash.slice(1) || "mark-dark").split("-");
+      const logo = bg === "white" ? "../media-pack/logo/logo-on-light.svg" : "../media-pack/logo/logo-on-dark.svg";
+      document.body.classList.toggle("white", bg === "white");
+      document.getElementById("mark").hidden = kind !== "mark";
+      document.getElementById("name").hidden = kind !== "name";
+      for (const img of document.images) img.src = logo;
+    }
+    show();
+    addEventListener("hashchange", show);
+  </script>
+</body>
+</html>
