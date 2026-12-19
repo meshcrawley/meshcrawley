@@ -160,7 +160,7 @@
       frame.referrerPolicy = "no-referrer";
       frame.src = box.dataset.embedSrc;
       box.replaceWith(frame);
-      frame.focus();
+      frame.focus({ preventScroll: true });
     });
   });
 })();

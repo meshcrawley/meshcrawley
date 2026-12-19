@@ -483,6 +483,17 @@ a[target="_blank"]::after {
     display: none;
   }
 
+  /* With JavaScript on, the button shows and the menu hides from the first paint, before site.js runs. */
+  @media (scripting: enabled) {
+    .nav-toggle[hidden] {
+      display: inline-flex !important;
+    }
+
+    .nav-toggle:not([aria-expanded="true"]) + .site-nav {
+      display: none;
+    }
+  }
+
   .nav-toggle:not([hidden]) + .site-nav > ul {
     flex-direction: column;
     gap: 0;
@@ -1046,7 +1057,7 @@ a[target="_blank"]::after {
 
 @media (min-width: 52rem) {
   .map {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 3 / 2;
   }
 }
 
