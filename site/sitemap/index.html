@@ -19,6 +19,10 @@
   <link rel="preload" href="../assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css?v=4656e74e">
   <script src="../assets/js/site.js?v=7d090508" defer></script>
+  <!-- Fetches a page on this site when its link is hovered or pressed. -->
+  <script type="speculationrules">
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"selector_matches": "[target=_blank]"}}]}, "eagerness": "moderate"}]}
+  </script>
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Crawley Mesh Community">

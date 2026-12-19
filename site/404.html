@@ -34,6 +34,10 @@
     a:hover { background: #b794ff; color: #18181b; text-decoration: none; }
     a:focus-visible { outline: 3px solid #8b5cf6; outline-offset: 3px; }
   </style>
+  <!-- Fetches a page on this site when its link is hovered or pressed. -->
+  <script type="speculationrules">
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"selector_matches": "[target=_blank]"}}]}, "eagerness": "moderate"}]}
+  </script>
 </head>
 <body>
   <main>

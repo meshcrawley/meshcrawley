@@ -84,6 +84,7 @@ Copy an existing subpage (e.g. `host/index.html`) rather than starting from scra
 - `<link rel="canonical">` (absolute, trailing slash)
 - `theme-color` `#18181b`, `color-scheme` `dark`
 - icon links, manifest, stylesheet, `site.js` with `defer` (the last two with a `?v=` version, see [cache busting](#cache-busting))
+- the speculation rules block after the scripts (`<script type="speculationrules">`, copied as it is), which tells the browser to fetch a page on this site in the background when its link is hovered for a moment or pressed (`prefetch`, `moderate` eagerness). It matches internal links only (`/*`, not `target="_blank"`), contains settings rather than code, and is ignored by browsers without support (Firefox, for now). `404.html` has it too
 - Open Graph: `og:type`, `og:site_name`, `og:locale` (`en_GB`), `og:title`, `og:description`, `og:url`, `og:image` (+ type, width, height, alt), plus `twitter:card` = `summary_large_image`
 - skip link → `<header class="site-header">` → `<main id="main" tabindex="-1">` → `<footer class="site-footer">`
 - exactly one `<h1>`
